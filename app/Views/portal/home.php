@@ -1,108 +1,104 @@
 <?php
 $services = [
-    ['icon' => '♻️', 'title' => 'Scrap Collection', 'desc' => 'Doorstep pickup of all types of scrap materials'],
-    ['icon' => '💻', 'title' => 'E-Waste Recycling', 'desc' => 'Safe disposal and recycling of electronic waste'],
-    ['icon' => '🏭', 'title' => 'Industrial Scrap', 'desc' => 'Bulk industrial scrap collection and processing'],
-    ['icon' => '🔋', 'title' => 'Battery Recycling', 'desc' => 'Eco-friendly battery disposal and recycling'],
-    ['icon' => '🚗', 'title' => 'Vehicle Scrapping', 'desc' => 'Authorized vehicle scrapping with certificates'],
-    ['icon' => '🏗️', 'title' => 'Demolition Scrap', 'desc' => 'Construction and demolition waste management'],
+    ['icon' => 'truck', 'title' => 'Scrap Collection', 'desc' => 'Hassle-free doorstep scrap pickup service.'],
+    ['icon' => 'ewaste', 'title' => 'E-Waste Recycling', 'desc' => 'Safe and responsible e-waste recycling.'],
+    ['icon' => 'factory', 'title' => 'Industrial Scrap', 'desc' => 'Bulk scrap collection for industries.'],
+    ['icon' => 'battery-recycle', 'title' => 'Battery Recycling', 'desc' => 'Safe disposal of all types of batteries.'],
+    ['icon' => 'car', 'title' => 'Vehicle Scrapping', 'desc' => 'End-to-end vehicle scrapping solution.'],
+    ['icon' => 'excavator', 'title' => 'Demolition Scrap', 'desc' => 'Collection of demolition and construction scrap.'],
 ];
 
 $steps = [
-    ['num' => 1, 'icon' => '📅', 'title' => 'Book Pickup', 'desc' => 'Schedule a pickup via app or website'],
-    ['num' => 2, 'icon' => '🚛', 'title' => 'We Collect', 'desc' => 'Our verified vendor arrives at your doorstep'],
-    ['num' => 3, 'icon' => '⚖️', 'title' => 'Weigh & Verify', 'desc' => 'Transparent weighing with live rates'],
-    ['num' => 4, 'icon' => '💳', 'title' => 'Instant Payment', 'desc' => 'Get paid instantly via UPI or bank transfer'],
+    ['num' => 1, 'icon' => 'calendar', 'title' => 'Book Pickup', 'desc' => 'Schedule pickup online or via app'],
+    ['num' => 2, 'icon' => 'truck', 'title' => 'We Collect', 'desc' => 'Our team will collect the scrap'],
+    ['num' => 3, 'icon' => 'scale', 'title' => 'Weigh & Verify', 'desc' => 'Digital weighing for accuracy'],
+    ['num' => 4, 'icon' => 'wallet', 'title' => 'Instant Payment', 'desc' => 'Get paid instantly in your wallet'],
 ];
 
 $rates = [
     ['material' => 'Copper', 'price' => '₹ 820 /kg'],
     ['material' => 'Aluminum', 'price' => '₹ 210 /kg'],
-    ['material' => 'Iron', 'price' => '₹ 28 /kg'],
-    ['material' => 'Brass', 'price' => '₹ 450 /kg'],
-    ['material' => 'Newspaper', 'price' => '₹ 12 /kg'],
-    ['material' => 'Plastic', 'price' => '₹ 8 /kg'],
+    ['material' => 'Iron', 'price' => '₹ 42 /kg'],
+    ['material' => 'Paper', 'price' => '₹ 18 /kg'],
+    ['material' => 'Plastic', 'price' => '₹ 25 /kg'],
 ];
 
 $stats = [
-    ['value' => '50,000+', 'label' => 'Vendors Network', 'icon' => '👥'],
-    ['value' => '1,000+', 'label' => 'Corporate Clients', 'icon' => '🏢'],
-    ['value' => '100,000+ MT', 'label' => 'Scrap Recycled', 'icon' => '♻️'],
-    ['value' => '250,000+ Tons', 'label' => 'CO₂ Reduced', 'icon' => '🌱'],
+    ['value' => '50,000+', 'label' => 'Vendors Network', 'icon' => 'users'],
+    ['value' => '1,000+', 'label' => 'Corporate Clients', 'icon' => 'stat-building'],
+    ['value' => '100,000+ MT', 'label' => 'Scrap Recycled', 'icon' => 'recycle'],
+    ['value' => '250,000+ Tons', 'label' => 'CO₂ Reduced', 'icon' => 'leaf'],
 ];
 ?>
 
 <!-- Hero Section -->
-<section class="sow-hero-gradient sow-header-offset" style="padding: 48px 0 64px;">
-    <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <div>
-                <p class="text-sm font-semibold mb-3 uppercase tracking-wide" style="color: var(--sow-green-accent);">
-                    India's Leading Scrap Collection & Recycling Platform
-                </p>
-                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-5 leading-tight" style="color: var(--sow-green-dark);">
-                    India's Smart Scrap &amp; Recycling Platform
-                </h1>
-                <p class="text-base md:text-lg mb-8 max-w-xl" style="color: var(--sow-text-muted);">
-                    Collect, recycle, and create value from your scrap. Doorstep pickup, transparent pricing, instant payments — all in one platform.
-                </p>
-                <div class="flex flex-wrap gap-3">
-                    <a href="<?= site_url('contact') ?>" class="sow-btn-primary px-5 py-3 text-sm inline-flex items-center gap-2">
-                        📅 Schedule Pickup
-                    </a>
-                    <a href="#" class="sow-btn-outline px-5 py-3 text-sm inline-flex items-center gap-2">
-                        Become a Vendor
-                    </a>
-                    <a href="#" class="sow-btn-outline px-5 py-3 text-sm inline-flex items-center gap-2">
-                        Corporate Solutions
-                    </a>
-                    <a href="#" class="sow-btn-outline px-5 py-3 text-sm inline-flex items-center gap-2">
-                        ⬇ Download App
-                    </a>
-                </div>
+<section class="sow-hero sow-header-offset" style="background-image: url('<?= sow_img('home bannerbg.png') ?>');">
+    <div class="container mx-auto px-4 sow-hero-body">
+        <div class="sow-hero-content">
+            <h1 class="sow-hero-title">
+                <span class="sow-hero-title-black">India's Smart</span>
+                <span class="sow-hero-title-green">Scrap &amp; Recycling Platform</span>
+            </h1>
+            <div class="sow-hero-sub">
+                <p>We collect. We recycle. We create value.</p>
+                <p>Join us in building a cleaner and greener tomorrow.</p>
             </div>
-            <div class="relative">
-                <div class="rounded-2xl overflow-hidden shadow-xl" style="background: linear-gradient(135deg, #2D6A4F 0%, #1B4332 100%); min-height: 320px;">
-                    <div class="p-8 flex flex-col items-center justify-center h-full text-center text-white">
-                        <div class="text-6xl mb-4">🚛</div>
-                        <p class="text-lg font-semibold mb-2">Smart Scrap Collection</p>
-                        <p class="text-sm opacity-80">Track your pickup in real-time via our mobile app</p>
-                        <div class="flex gap-4 mt-6">
-                            <div class="bg-white bg-opacity-20 rounded-xl p-3 w-24 h-40 flex items-center justify-center text-3xl">📱</div>
-                            <div class="bg-white bg-opacity-20 rounded-xl p-3 w-24 h-40 flex items-center justify-center text-3xl">📱</div>
-                        </div>
-                    </div>
-                </div>
+            <div class="sow-hero-btns">
+                <a href="<?= site_url('contact') ?>" class="sow-btn-hero-primary">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    Schedule Pickup
+                </a>
+                <a href="<?= site_url('contact') ?>" class="sow-btn-hero-light">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    Become a Vendor
+                </a>
+                <a href="<?= site_url('contact') ?>" class="sow-btn-hero-light">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2m-16 0H3"/></svg>
+                    Corporate Solutions
+                </a>
+                <a href="#download-app" class="sow-btn-hero-download">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    Download App
+                </a>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Statistics Bar -->
-<section class="sow-stat-bar" style="padding: 32px 0;">
-    <div class="container mx-auto px-4">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center text-white">
+<div class="sow-stat-bar-wrap container mx-auto px-4">
+    <div class="sow-stat-bar">
+        <div class="sow-stat-grid">
             <?php foreach ($stats as $stat): ?>
-            <div class="flex flex-col items-center">
-                <span class="text-2xl mb-2"><?= $stat['icon'] ?></span>
-                <strong class="text-2xl md:text-3xl font-bold block"><?= esc($stat['value']) ?></strong>
-                <span class="text-sm opacity-90 mt-1"><?= esc($stat['label']) ?></span>
+            <div class="sow-stat-item">
+                <div class="sow-stat-icon-wrap">
+                    <?= sow_icon($stat['icon']) ?>
+                </div>
+                <div class="sow-stat-text">
+                    <strong><?= esc($stat['value']) ?></strong>
+                    <span><?= esc($stat['label']) ?></span>
+                </div>
             </div>
             <?php endforeach; ?>
         </div>
     </div>
-</section>
+</div>
 
 <!-- Our Services -->
-<section id="services" style="padding: 64px 0; background-color: #FFFFFF;">
+<section id="services" class="sow-services">
     <div class="container mx-auto px-4">
-        <h2 class="sow-section-title text-2xl md:text-3xl text-center mb-10">Our Services</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="sow-section-heading">
+            <h2>Our Services</h2>
+            <div class="sow-title-underline"></div>
+        </div>
+        <div class="sow-services-grid">
             <?php foreach ($services as $service): ?>
-            <div class="sow-service-card bg-white p-6">
-                <div class="sow-icon-box mb-4"><?= $service['icon'] ?></div>
-                <h3 class="text-lg font-semibold mb-2" style="color: var(--sow-green-dark);"><?= esc($service['title']) ?></h3>
-                <p class="text-sm" style="color: var(--sow-text-muted);"><?= esc($service['desc']) ?></p>
+            <div class="sow-service-card">
+                <div class="sow-service-icon-wrap">
+                    <?= sow_icon($service['icon']) ?>
+                </div>
+                <h3><?= esc($service['title']) ?></h3>
+                <p><?= esc($service['desc']) ?></p>
             </div>
             <?php endforeach; ?>
         </div>
@@ -110,122 +106,121 @@ $stats = [
 </section>
 
 <!-- How It Works & Live Scrap Rates -->
-<section style="padding: 64px 0; background-color: var(--sow-gray);">
+<section class="sow-process-section">
     <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            <!-- How It Works -->
-            <div>
-                <h2 class="sow-section-title text-2xl md:text-3xl mb-8">How It Works</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <?php foreach ($steps as $step): ?>
-                    <div class="bg-white rounded-xl p-5 border border-gray-200">
-                        <div class="flex items-start gap-4">
-                            <div class="sow-step-circle flex-shrink-0 flex items-center justify-center"><?= $step['num'] ?></div>
-                            <div>
-                                <span class="text-xl block mb-1"><?= $step['icon'] ?></span>
-                                <h4 class="font-semibold mb-1" style="color: var(--sow-green-dark);"><?= esc($step['title']) ?></h4>
-                                <p class="text-sm" style="color: var(--sow-text-muted);"><?= esc($step['desc']) ?></p>
-                            </div>
-                        </div>
+        <div class="sow-process-row">
+            <div class="sow-process-card">
+                <h2 class="sow-process-title">How It Works</h2>
+                <div class="sow-process-steps">
+                    <?php foreach ($steps as $index => $step): ?>
+                    <?php if ($index > 0): ?>
+                    <span class="sow-process-arrow" aria-hidden="true">&rsaquo;</span>
+                    <?php endif; ?>
+                    <div class="sow-process-step">
+                        <div class="sow-step-num"><?= $step['num'] ?></div>
+                        <div class="sow-step-icon-box"><?= sow_icon($step['icon']) ?></div>
+                        <h4><?= esc($step['title']) ?></h4>
+                        <p><?= esc($step['desc']) ?></p>
                     </div>
                     <?php endforeach; ?>
                 </div>
             </div>
 
-            <!-- Live Scrap Rates -->
-            <div>
-                <h2 class="sow-section-title text-2xl md:text-3xl mb-8">Live Scrap Rates</h2>
-                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-                    <table class="w-full sow-rates-table">
-                        <thead>
-                            <tr>
-                                <th class="text-left px-5 py-3 text-sm">Material</th>
-                                <th class="text-right px-5 py-3 text-sm">Price</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($rates as $rate): ?>
-                            <tr>
-                                <td class="px-5 py-3 text-sm font-medium"><?= esc($rate['material']) ?></td>
-                                <td class="px-5 py-3 text-sm text-right font-semibold" style="color: var(--sow-green);"><?= esc($rate['price']) ?></td>
-                            </tr>
-                            <?php endforeach; ?>
-                        </tbody>
-                    </table>
-                    <div class="px-5 py-4 flex items-center justify-between border-t border-gray-200">
-                        <a href="#" class="text-sm font-semibold" style="color: var(--sow-green);">View All Rates →</a>
-                        <span class="text-xs" style="color: var(--sow-text-muted);">Rates updated today</span>
+            <div class="sow-rates-card">
+                <div class="sow-rates-header">
+                    <h3>Live Scrap Rates</h3>
+                    <a href="#">View All Rates</a>
+                </div>
+                <div class="sow-rates-list">
+                    <?php foreach ($rates as $rate): ?>
+                    <div class="sow-rates-row">
+                        <span class="sow-rates-material"><?= esc($rate['material']) ?></span>
+                        <span class="price"><?= esc($rate['price']) ?></span>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <div class="sow-rates-footer">
+                    Rates updated today, 10:30 AM
+                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vendor, Corporate & App Download -->
+<section class="sow-promo-section">
+    <div class="container mx-auto px-4">
+        <div class="sow-promo-grid">
+            <div class="sow-cta-vendor sow-promo-card">
+                <div class="sow-cta-vendor-content">
+                    <h3>Join India's Largest Scrap Vendor Network</h3>
+                    <ul>
+                        <li>Daily scrap leads</li>
+                        <li>Smart route optimization</li>
+                        <li>Instant payments</li>
+                        <li>Digital invoices</li>
+                        <li>Training &amp; support</li>
+                    </ul>
+                    <a href="<?= site_url('contact') ?>" class="sow-btn-pill-white">
+                        Join Now
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+                <div class="sow-cta-vendor-img">
+                    <img src="<?= sow_img('split_1_2.png') ?>" alt="Scrap on Wheels vendor with truck">
+                </div>
+            </div>
+
+            <div class="sow-cta-corporate sow-promo-card">
+                <div class="sow-cta-corporate-content">
+                    <h3>Corporate Solutions</h3>
+                    <p class="sub">Simplify your scrap management and reduce costs.</p>
+                    <ul>
+                        <li>Bulk Scrap Procurement</li>
+                        <li>Vendor Management</li>
+                        <li>Custom Reporting</li>
+                        <li>Sustainable Operations</li>
+                    </ul>
+                    <a href="<?= site_url('contact') ?>" class="sow-btn-pill-green">
+                        Request a Proposal
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+                <div class="sow-cta-corporate-img">
+                    <img src="<?= sow_img('split_1_3.png') ?>" alt="Corporate dashboard">
+                </div>
+            </div>
+
+            <div class="sow-app-preview sow-promo-card">
+                <div class="sow-app-preview-phones">
+                    <img src="<?= sow_img('split_2_2.png') ?>" alt="Customer and Vendor mobile apps">
+                </div>
+                <div class="sow-app-preview-text">
+                    <div class="sow-app-preview-item">
+                        <h4>Customer App</h4>
+                        <p>Book pickup, track orders, check rates &amp; more.</p>
+                    </div>
+                    <div class="sow-app-preview-item">
+                        <h4>Vendor App</h4>
+                        <p>Manage pickups, track earnings &amp; invoices.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
 
-<!-- Vendor & Corporate CTA -->
-<section style="padding: 64px 0; background-color: #FFFFFF;">
-    <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Vendor Card -->
-            <div class="sow-cta-card" style="background: url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80') center/cover;">
-                <div class="sow-cta-card-content p-8 md:p-10 text-white h-full flex flex-col justify-center">
-                    <h3 class="text-xl md:text-2xl font-bold mb-4">Join India's Largest Scrap Vendor Network</h3>
-                    <ul class="space-y-2 text-sm mb-6 opacity-95">
-                        <li class="flex items-center gap-2"><span>✓</span> Daily scrap leads</li>
-                        <li class="flex items-center gap-2"><span>✓</span> Smart route optimization</li>
-                        <li class="flex items-center gap-2"><span>✓</span> Instant digital payments</li>
-                        <li class="flex items-center gap-2"><span>✓</span> Dedicated vendor support</li>
-                    </ul>
-                    <a href="<?= site_url('contact') ?>" class="sow-btn-primary inline-block px-6 py-3 text-sm w-fit">Join Now</a>
+            <div id="download-app" class="sow-app-download sow-promo-card">
+                <div class="sow-app-download-content">
+                    <h2>Download Our Apps</h2>
+                    <p>Available on</p>
+                    <div class="sow-store-badges">
+                        <a href="#" aria-label="Get it on Google Play and App Store">
+                            <img src="<?= sow_img('split_3_0.png') ?>" alt="Get it on Google Play and App Store">
+                        </a>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Corporate Card -->
-            <div class="sow-cta-card" style="background: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80') center/cover;">
-                <div class="sow-cta-card-content p-8 md:p-10 text-white h-full flex flex-col justify-center">
-                    <h3 class="text-xl md:text-2xl font-bold mb-4">Corporate Solutions</h3>
-                    <ul class="space-y-2 text-sm mb-6 opacity-95">
-                        <li class="flex items-center gap-2"><span>✓</span> Bulk scrap procurement</li>
-                        <li class="flex items-center gap-2"><span>✓</span> ESG & sustainability reporting</li>
-                        <li class="flex items-center gap-2"><span>✓</span> Custom reporting dashboards</li>
-                        <li class="flex items-center gap-2"><span>✓</span> Pan-India coverage</li>
-                    </ul>
-                    <a href="<?= site_url('contact') ?>" class="sow-btn-primary inline-block px-6 py-3 text-sm w-fit">Request a Proposal</a>
+                <div class="sow-app-download-illust">
+                    <img src="<?= sow_img('split_2_3.png') ?>" alt="Scrap collection truck and delivery">
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- App Download Section -->
-<section style="padding: 64px 0; background: linear-gradient(135deg, #EDF5F0 0%, #F8FAF9 100%);">
-    <div class="container mx-auto px-4">
-        <h2 class="sow-section-title text-2xl md:text-3xl text-center mb-10">Download Our Apps</h2>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-            <div class="text-center lg:text-left">
-                <div class="inline-block bg-white rounded-2xl p-6 shadow-md mb-4">
-                    <div class="text-5xl mb-3">📱</div>
-                    <h4 class="font-semibold" style="color: var(--sow-green-dark);">Customer App</h4>
-                    <p class="text-sm mt-1" style="color: var(--sow-text-muted);">Book pickups, track orders & get paid instantly</p>
-                </div>
-            </div>
-            <div class="text-center">
-                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-4">
-                    <a href="#" class="inline-flex items-center gap-2 bg-black text-white px-5 py-3 rounded-lg text-sm font-semibold hover:opacity-90 transition">
-                        ▶ Get it on Google Play
-                    </a>
-                    <a href="#" class="inline-flex items-center gap-2 bg-black text-white px-5 py-3 rounded-lg text-sm font-semibold hover:opacity-90 transition">
-                        🍎 Download on App Store
-                    </a>
-                </div>
-                <div class="inline-block bg-white rounded-2xl p-6 shadow-md mt-4">
-                    <div class="text-5xl mb-3">🚛</div>
-                    <h4 class="font-semibold" style="color: var(--sow-green-dark);">Vendor App</h4>
-                    <p class="text-sm mt-1" style="color: var(--sow-text-muted);">Manage pickups, routes & earnings on the go</p>
-                </div>
-            </div>
-            <div class="hidden lg:flex justify-center">
-                <div class="text-8xl">🚚</div>
             </div>
         </div>
     </div>

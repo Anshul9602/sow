@@ -7,8 +7,8 @@ return [
 
     'contactTitle'       => 'Contact Us',
     'contactCompany'     => 'Scrap on Wheels Global Pvt. Ltd.',
-    'contactAddress'     => '123, Green Park, New Delhi – 110016, India',
-    'contactPhone'       => '1800-123-456',
+    'contactAddress'     => 'Pune, Maharashtra, India',
+    'contactPhone'       => '80941 41410',
     'contactEmail'       => 'info@scraponwheels.com',
     'contactWebsite'     => 'www.scraponwheels.com',
     'contactHours'       => 'Mon – Sat: 9:00 AM – 6:00 PM',

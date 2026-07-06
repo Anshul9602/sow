@@ -6,16 +6,32 @@ class Portal extends BaseController
 {
     public function index()
     {
-        return view('layout/header')
-            . view('portal/home')
-            . view('layout/footer');
+        $data = ['activeNav' => 'home'];
+
+        return view('layout/header', $data)
+            . view('portal/home', $data)
+            . view('layout/footer', $data);
+    }
+
+    public function services()
+    {
+        $data = [
+            'pageTitle' => 'Our Services — Scrap on Wheels',
+            'activeNav' => 'services',
+        ];
+
+        return view('layout/header', $data)
+            . view('portal/services', $data)
+            . view('layout/footer', $data);
     }
 
     public function contact()
     {
-        return view('layout/header')
-            . view('portal/contact')
-            . view('layout/footer');
+        $data = ['activeNav' => 'contact'];
+
+        return view('layout/header', $data)
+            . view('portal/contact', $data)
+            . view('layout/footer', $data);
     }
 
     public function privacy()
