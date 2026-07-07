@@ -2,62 +2,38 @@
 
     <footer class="sow-footer mt-0">
         <div class="container mx-auto px-4 py-12">
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-10">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mb-10">
                 <!-- Brand + Social -->
                 <div class="col-span-2 md:col-span-1 sow-footer-brand">
-                    <a href="/" class="block mb-4">
+                    <a href="<?= site_url('/') ?>" class="block mb-4">
                         <img src="<?= sow_img('logo.png') ?>" alt="Scrap on Wheels — Our Wheel, Your Wealth" class="sow-footer-logo">
                     </a>
                     <div class="flex gap-1">
-                        <a href="#" class="sow-social-icon" aria-label="Facebook">f</a>
-                        <a href="#" class="sow-social-icon" aria-label="Instagram">📷</a>
-                        <a href="#" class="sow-social-icon" aria-label="LinkedIn">in</a>
-                        <a href="#" class="sow-social-icon" aria-label="YouTube">▶</a>
+                        <span class="sow-social-icon" aria-label="Facebook">f</span>
+                        <span class="sow-social-icon" aria-label="Instagram">📷</span>
+                        <span class="sow-social-icon" aria-label="LinkedIn">in</span>
+                        <span class="sow-social-icon" aria-label="YouTube">▶</span>
                     </div>
                 </div>
 
                 <div>
                     <h3>Quick Links</h3>
                     <ul class="space-y-2">
-                        <li><a href="/">Home</a></li>
+                        <li><a href="<?= site_url('/') ?>">Home</a></li>
                         <li><a href="<?= site_url('services') ?>">Services</a></li>
-                        <li><a href="#">Vendor Network</a></li>
-                        <li><a href="#">Rate Card</a></li>
-                        <li><a href="#">Track Pickup</a></li>
-                        <li><a href="/contact">Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Services</h3>
-                    <ul class="space-y-2">
-                        <li><a href="<?= site_url('services') ?>">Scrap Collection</a></li>
-                        <li><a href="<?= site_url('services') ?>">E-Waste Recycling</a></li>
-                        <li><a href="<?= site_url('services') ?>">Industrial Scrap</a></li>
-                        <li><a href="<?= site_url('services') ?>">Battery Recycling</a></li>
-                        <li><a href="<?= site_url('services') ?>">Vehicle Scrapping</a></li>
-                        <li><a href="<?= site_url('services') ?>">Demolition Scrap</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>For Vendors</h3>
-                    <ul class="space-y-2">
-                        <li><a href="#">Become a Vendor</a></li>
-                        <li><a href="#">Vendor Login</a></li>
-                        <li><a href="#download-app">Download Vendor App</a></li>
-                        <li><a href="#">Vendor Support</a></li>
+                        <li><a href="<?= site_url('vendors') ?>">Vendors</a></li>
+                        <li><a href="<?= site_url('corporate-solutions') ?>">Corporate Solutions</a></li>
+                        <li><a href="<?= site_url('rate-card') ?>">Rate Card</a></li>
+                        <li><a href="<?= site_url('resources') ?>">Resources</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h3>Company</h3>
                     <ul class="space-y-2">
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">News &amp; Media</a></li>
-                        <li><a href="/contact">Contact Us</a></li>
-                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="<?= site_url('about-us') ?>">About Us</a></li>
+                        <li><a href="<?= site_url('privacy-policy') ?>">Privacy Policy</a></li>
+                        <li><a href="<?= site_url('terms-and-conditions') ?>">Terms &amp; Conditions</a></li>
                     </ul>
                 </div>
 
@@ -76,9 +52,9 @@
                             <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                             <a href="mailto:info@scraponwheels.com">info@scraponwheels.com</a>
                         </li>
-                        <li class="flex items-center gap-2">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
-                            <span>www.scraponwheels.com</span>
+                        <li class="flex items-start gap-2">
+                            <svg width="16" height="16" class="flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+                            <span class="sow-footer-web">www.scrapon<br>wheels.com</span>
                         </li>
                     </ul>
                 </div>

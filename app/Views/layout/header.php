@@ -16,8 +16,7 @@
     <div class="container mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
         <span class="hidden sm:inline">India's Leading Scrap Collection & Recycling Platform</span>
         <div class="flex items-center gap-5 ml-auto text-xs sm:text-sm">
-            <a href="#">Track Pickup</a>
-            <a href="#">Rate Card</a>
+            <a href="<?= site_url('rate-card') ?>">Rate Card</a>
             <a href="tel:+918094141410" class="flex items-center gap-1">
                 <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                 80941 41410
@@ -42,16 +41,15 @@
 
             <ul class="sow-navbar-menu hidden lg:flex items-center gap-1">
                 <li><a href="<?= site_url('/') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'home' ? 'active' : '' ?> px-3 py-2">Home</a></li>
-                <li><a href="<?= site_url('services') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'services' ? 'active' : '' ?> px-3 py-2">Services <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a></li>
-                <li><a href="#" class="sow-nav-link px-3 py-2">Vendors <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a></li>
-                <li><a href="#" class="sow-nav-link px-3 py-2">Corporate Solutions <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a></li>
-                <li><a href="#" class="sow-nav-link px-3 py-2">Resources <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a></li>
-                <li><a href="#" class="sow-nav-link px-3 py-2">About Us</a></li>
+                <li><a href="<?= site_url('services') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'services' ? 'active' : '' ?> px-3 py-2">Services</a></li>
+                <li><a href="<?= site_url('vendors') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'vendors' ? 'active' : '' ?> px-3 py-2">Vendors</a></li>
+                <li><a href="<?= site_url('corporate-solutions') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'corporate' ? 'active' : '' ?> px-3 py-2">Corporate Solutions</a></li>
+                <li><a href="<?= site_url('resources') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'resources' ? 'active' : '' ?> px-3 py-2">Resources</a></li>
+                <li><a href="<?= site_url('about-us') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'about' ? 'active' : '' ?> px-3 py-2">About Us</a></li>
                 <li><a href="<?= site_url('contact') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'contact' ? 'active' : '' ?> px-3 py-2">Contact Us</a></li>
             </ul>
 
             <div class="sow-navbar-actions hidden lg:flex items-center gap-3">
-                <a href="#" class="sow-btn-login">Login</a>
                 <a href="<?= site_url('contact') ?>" class="sow-btn-primary px-4 py-2 text-sm">
                     <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     Book Pickup
@@ -74,14 +72,13 @@
                     <ul class="space-y-1">
                         <li><a href="<?= site_url('/') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Home</a></li>
                         <li><a href="<?= site_url('services') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Services</a></li>
-                        <li><a href="#" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Vendors</a></li>
-                        <li><a href="#" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Corporate Solutions</a></li>
-                        <li><a href="#" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Resources</a></li>
-                        <li><a href="#" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">About Us</a></li>
+                        <li><a href="<?= site_url('vendors') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Vendors</a></li>
+                        <li><a href="<?= site_url('corporate-solutions') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Corporate Solutions</a></li>
+                        <li><a href="<?= site_url('resources') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Resources</a></li>
+                        <li><a href="<?= site_url('about-us') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">About Us</a></li>
                         <li><a href="<?= site_url('contact') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Contact Us</a></li>
                     </ul>
-                    <div class="mt-6 pt-4 border-t space-y-3">
-                        <a href="#" class="sow-btn-login block text-center px-4 py-3 text-sm" onclick="closeMobileMenu()">Login</a>
+                    <div class="mt-6 pt-4 border-t">
                         <a href="<?= site_url('contact') ?>" class="sow-btn-primary block text-center px-4 py-3 text-sm" onclick="closeMobileMenu()">Book Pickup</a>
                     </div>
                 </div>

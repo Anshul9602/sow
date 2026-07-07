@@ -25,27 +25,100 @@ class Portal extends BaseController
             . view('layout/footer', $data);
     }
 
+    public function vendors()
+    {
+        $data = [
+            'pageTitle' => 'Vendor Network — Scrap on Wheels',
+            'activeNav' => 'vendors',
+        ];
+
+        return view('layout/header', $data)
+            . view('portal/vendors', $data)
+            . view('layout/footer', $data);
+    }
+
+    public function corporate()
+    {
+        $data = [
+            'pageTitle' => 'Corporate Solutions — Scrap on Wheels',
+            'activeNav' => 'corporate',
+        ];
+
+        return view('layout/header', $data)
+            . view('portal/corporate', $data)
+            . view('layout/footer', $data);
+    }
+
+    public function resources()
+    {
+        $data = [
+            'pageTitle' => 'Resources — Scrap on Wheels',
+            'activeNav' => 'resources',
+        ];
+
+        return view('layout/header', $data)
+            . view('portal/resources', $data)
+            . view('layout/footer', $data);
+    }
+
+    public function rateCard()
+    {
+        $data = [
+            'pageTitle' => 'Rate Card — Scrap on Wheels',
+            'activeNav' => 'rate-card',
+        ];
+
+        return view('layout/header', $data)
+            . view('portal/rate-card', $data)
+            . view('layout/footer', $data);
+    }
+
     public function contact()
     {
-        $data = ['activeNav' => 'contact'];
+        $data = [
+            'pageTitle' => 'Contact Us — Scrap on Wheels',
+            'activeNav' => 'contact',
+        ];
 
         return view('layout/header', $data)
             . view('portal/contact', $data)
             . view('layout/footer', $data);
     }
 
+    public function about()
+    {
+        $data = [
+            'pageTitle' => 'About Us — Scrap on Wheels',
+            'activeNav' => 'about',
+        ];
+
+        return view('layout/header', $data)
+            . view('portal/about', $data)
+            . view('layout/footer', $data);
+    }
+
     public function privacy()
     {
-        return view('layout/header')
-            . view('portal/privacy')
-            . view('layout/footer');
+        $data = [
+            'pageTitle' => 'Privacy Policy — Scrap on Wheels',
+            'activeNav' => '',
+        ];
+
+        return view('layout/header', $data)
+            . view('portal/privacy', $data)
+            . view('layout/footer', $data);
     }
 
     public function terms()
     {
-        return view('layout/header')
-            . view('portal/terms')
-            . view('layout/footer');
+        $data = [
+            'pageTitle' => 'Terms & Conditions — Scrap on Wheels',
+            'activeNav' => '',
+        ];
+
+        return view('layout/header', $data)
+            . view('portal/terms', $data)
+            . view('layout/footer', $data);
     }
 }
 

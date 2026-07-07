@@ -48,11 +48,11 @@ $stats = [
                     <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     Schedule Pickup
                 </a>
-                <a href="<?= site_url('contact') ?>" class="sow-btn-hero-light">
+                <a href="<?= site_url('vendors') ?>" class="sow-btn-hero-light">
                     <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                     Become a Vendor
                 </a>
-                <a href="<?= site_url('contact') ?>" class="sow-btn-hero-light">
+                <a href="<?= site_url('corporate-solutions') ?>" class="sow-btn-hero-light">
                     <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2m-16 0H3"/></svg>
                     Corporate Solutions
                 </a>
@@ -129,7 +129,7 @@ $stats = [
             <div class="sow-rates-card">
                 <div class="sow-rates-header">
                     <h3>Live Scrap Rates</h3>
-                    <a href="#">View All Rates</a>
+                    <a href="<?= site_url('rate-card') ?>">View All Rates</a>
                 </div>
                 <div class="sow-rates-list">
                     <?php foreach ($rates as $rate): ?>
@@ -162,7 +162,7 @@ $stats = [
                         <li>Digital invoices</li>
                         <li>Training &amp; support</li>
                     </ul>
-                    <a href="<?= site_url('contact') ?>" class="sow-btn-pill-white">
+                    <a href="<?= site_url('vendors') ?>" class="sow-btn-pill-white">
                         Join Now
                         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
@@ -182,7 +182,7 @@ $stats = [
                         <li>Custom Reporting</li>
                         <li>Sustainable Operations</li>
                     </ul>
-                    <a href="<?= site_url('contact') ?>" class="sow-btn-pill-green">
+                    <a href="<?= site_url('corporate-solutions') ?>" class="sow-btn-pill-green">
                         Request a Proposal
                         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
@@ -213,9 +213,7 @@ $stats = [
                     <h2>Download Our Apps</h2>
                     <p>Available on</p>
                     <div class="sow-store-badges">
-                        <a href="#" aria-label="Get it on Google Play and App Store">
-                            <img src="<?= sow_img('split_3_0.png') ?>" alt="Get it on Google Play and App Store">
-                        </a>
+                        <img src="<?= sow_img('split_3_0.png') ?>" alt="Get it on Google Play and App Store">
                     </div>
                 </div>
                 <div class="sow-app-download-illust">

@@ -9,6 +9,11 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->get('/', 'Portal::index');
 $routes->get('services', 'Portal::services');
+$routes->get('vendors', 'Portal::vendors');
+$routes->get('corporate-solutions', 'Portal::corporate');
+$routes->get('resources', 'Portal::resources');
+$routes->get('rate-card', 'Portal::rateCard');
 $routes->get('contact', 'Portal::contact');
+$routes->get('about-us', 'Portal::about');
 $routes->get('privacy-policy', 'Portal::privacy');
 $routes->get('terms-and-conditions', 'Portal::terms');
