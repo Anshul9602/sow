@@ -7,17 +7,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
-    <link rel="stylesheet" href="/assets/css/scrap-portal.css">
+    <link rel="stylesheet" href="<?= base_url('assets/css/scrap-portal.css') ?>">
 </head>
-<body class="min-h-screen flex flex-col sow-portal" style="background-color:#FFFFFF;">
+<body class="min-h-screen flex flex-col sow-portal" style="background-color: var(--white);">
 
 <!-- Top Bar -->
-<div class="sow-top-bar sow-header-fixed" style="z-index: 1001;">
-    <div class="container mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-        <span class="hidden sm:inline">India's Leading Scrap Collection & Recycling Platform</span>
-        <div class="flex items-center gap-5 ml-auto text-xs sm:text-sm">
+<div class="sow-top-bar sow-header-fixed" style="z-index: 1001;padding: 3px;">
+    <div class="sow-top-bar-inner">
+        <span class="sow-top-bar-tagline">India's Leading Scrap Collection & Recycling Platform</span>
+        <div class="sow-top-bar-links">
             <a href="<?= site_url('rate-card') ?>">Rate Card</a>
-            <a href="tel:+918094141410" class="flex items-center gap-1">
+            <a href="tel:+918094141410" class="sow-top-bar-phone">
                 <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                 80941 41410
             </a>
@@ -26,10 +26,10 @@
 </div>
 
 <!-- Main Navbar -->
-<header class="sow-header-fixed bg-white border-b sow-main-header" style="top: 36px; z-index: 1000; border-color: #E5E7EB; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
-    <div class="container mx-auto px-4 py-3">
+<header class="sow-header-fixed bg-white border-b sow-main-header" style="top: var(--sow-topbar-height, 36px); z-index: 1000; border-color: var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+    <div class="sow-header-inner">
         <nav class="sow-navbar">
-            <a href="/" class="sow-navbar-logo">
+            <a href="<?= site_url('/') ?>" class="sow-navbar-logo">
                 <img src="<?= sow_img('logo.png') ?>" alt="Scrap on Wheels — Our Wheel, Your Wealth" class="sow-logo-img">
             </a>
 

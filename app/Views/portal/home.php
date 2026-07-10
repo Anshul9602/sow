@@ -111,6 +111,7 @@ $stats = [
         <div class="sow-process-row">
             <div class="sow-process-card">
                 <h2 class="sow-process-title">How It Works</h2>
+                <div class="sow-process-scroll">
                 <div class="sow-process-steps">
                     <?php foreach ($steps as $index => $step): ?>
                     <?php if ($index > 0): ?>
@@ -123,6 +124,7 @@ $stats = [
                         <p><?= esc($step['desc']) ?></p>
                     </div>
                     <?php endforeach; ?>
+                </div>
                 </div>
             </div>
 
