@@ -17,3 +17,4 @@ $routes->get('contact', 'Portal::contact');
 $routes->get('about-us', 'Portal::about');
 $routes->get('privacy-policy', 'Portal::privacy');
 $routes->get('terms-and-conditions', 'Portal::terms');
+$routes->get('refund-policy', 'Portal::refund');

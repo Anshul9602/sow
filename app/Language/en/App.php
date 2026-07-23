@@ -15,6 +15,7 @@ return [
 
     'privacyTitle' => 'Privacy Policy',
     'termsTitle'   => 'Terms & Conditions',
+    'refundTitle'  => 'Refund & Cancellation Policy',
 
     'footerCopyright' => '© {year} Scrap on Wheels Global Pvt. Ltd. All Rights Reserved.',
 ];

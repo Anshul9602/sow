@@ -5,6 +5,8 @@ $resources = [
     ['icon' => 'eco', 'title' => 'Sustainability', 'desc' => 'Learn how we promote responsible recycling across India.', 'href' => site_url('about-us')],
     ['icon' => 'building', 'title' => 'Corporate Solutions', 'desc' => 'Bulk scrap management for businesses and industries.', 'href' => site_url('corporate-solutions')],
     ['icon' => 'shield', 'title' => 'Privacy Policy', 'desc' => 'How we collect, use, and protect your information.', 'href' => site_url('privacy-policy')],
+    ['icon' => 'shield', 'title' => 'Terms & Conditions', 'desc' => 'Rules and guidelines for using the Scrap On Wheels platform.', 'href' => site_url('terms-and-conditions')],
+    ['icon' => 'shield', 'title' => 'Refund & Cancellation Policy', 'desc' => 'Subscription refunds, cancellations, and billing terms.', 'href' => site_url('refund-policy')],
 ];
 
 $faqs = [

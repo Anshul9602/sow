@@ -21,19 +21,17 @@
                     <ul class="space-y-2">
                         <li><a href="<?= site_url('/') ?>">Home</a></li>
                         <li><a href="<?= site_url('services') ?>">Services</a></li>
-                        <li><a href="<?= site_url('vendors') ?>">Vendors</a></li>
-                        <li><a href="<?= site_url('corporate-solutions') ?>">Corporate Solutions</a></li>
-                        <li><a href="<?= site_url('rate-card') ?>">Rate Card</a></li>
-                        <li><a href="<?= site_url('resources') ?>">Resources</a></li>
+                        <li><a href="<?= site_url('about-us') ?>">About Us</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h3>Company</h3>
                     <ul class="space-y-2">
-                        <li><a href="<?= site_url('about-us') ?>">About Us</a></li>
+                       
                         <li><a href="<?= site_url('privacy-policy') ?>">Privacy Policy</a></li>
                         <li><a href="<?= site_url('terms-and-conditions') ?>">Terms &amp; Conditions</a></li>
+                        <li><a href="<?= site_url('refund-policy') ?>">Refund &amp; Cancellation Policy</a></li>
                     </ul>
                 </div>
 

@@ -100,7 +100,7 @@ class Portal extends BaseController
     public function privacy()
     {
         $data = [
-            'pageTitle' => 'Privacy Policy — Scrap on Wheels',
+            'pageTitle' => 'Privacy Policy — Scrap On Wheels Global Private Limited',
             'activeNav' => '',
         ];
 
@@ -112,12 +112,24 @@ class Portal extends BaseController
     public function terms()
     {
         $data = [
-            'pageTitle' => 'Terms & Conditions — Scrap on Wheels',
+            'pageTitle' => 'Terms & Conditions — Scrap On Wheels Global Private Limited',
             'activeNav' => '',
         ];
 
         return view('layout/header', $data)
             . view('portal/terms', $data)
+            . view('layout/footer', $data);
+    }
+
+    public function refund()
+    {
+        $data = [
+            'pageTitle' => 'Refund & Cancellation Policy — Scrap On Wheels Global Private Limited',
+            'activeNav' => '',
+        ];
+
+        return view('layout/header', $data)
+            . view('portal/refund', $data)
             . view('layout/footer', $data);
     }
 }
