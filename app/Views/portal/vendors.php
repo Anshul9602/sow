@@ -1,4 +1,6 @@
 <?php
+use Config\SowContent;
+
 $heroStats = [
     ['icon' => 'users', 'value' => '50,000+', 'label' => 'Active Vendors'],
     ['icon' => 'vnd-cities', 'value' => '1000+', 'label' => 'Cities Covered'],
@@ -6,14 +8,7 @@ $heroStats = [
     ['icon' => 'vnd-instant', 'value' => 'Instant', 'label' => 'Payments'],
 ];
 
-$whyJoin = [
-    ['icon' => 'vnd-rates', 'title' => 'Best Market Rates', 'desc' => 'Get competitive pricing for all types of scrap materials.'],
-    ['icon' => 'vnd-transparent', 'title' => 'Transparent Pricing', 'desc' => 'Real-time rate updates with no hidden charges.'],
-    ['icon' => 'vnd-payment', 'title' => 'Instant Payments', 'desc' => 'Receive payments directly to your bank account.'],
-    ['icon' => 'vnd-pickup', 'title' => 'Regular Pickups', 'desc' => 'Hassle-free and on-time scrap pickups.'],
-    ['icon' => 'vnd-growth', 'title' => 'Grow Your Business', 'desc' => 'Increase sales with our pan-India network.'],
-    ['icon' => 'vnd-support', 'title' => 'Dedicated Support', 'desc' => 'Personalized support from our vendor care team.'],
-];
+$whyJoin = SowContent::vendorBenefits();
 
 $steps = [
     ['icon' => 'vnd-register', 'title' => 'Register', 'desc' => 'Fill in your details and submit the registration form.'],
@@ -23,13 +18,13 @@ $steps = [
 ];
 
 $scrapTypes = [
-    ['img' => 'split_3_1.png', 'label' => 'Metal Scrap'],
-    ['img' => 'split_0_0.png', 'label' => 'E-Waste'],
-    ['img' => 'split_3_2.png', 'label' => 'Battery Scrap'],
-    ['img' => 'split_0_1.png', 'label' => 'Plastic Scrap'],
-    ['img' => 'split_0_3.png', 'label' => 'Paper Scrap'],
-    ['img' => 'split_3_2 (1).png', 'label' => 'Industrial Scrap'],
-    ['img' => 'split_3_3.png', 'label' => 'Vehicle Scrap'],
+    ['icon' => 'scrap-metal', 'label' => 'Metal Scrap'],
+    ['icon' => 'ewaste', 'label' => 'E-Waste'],
+    ['icon' => 'battery-recycle', 'label' => 'Battery Scrap'],
+    ['icon' => 'plastic', 'label' => 'Plastic Scrap'],
+    ['icon' => 'paper', 'label' => 'Paper Scrap'],
+    ['icon' => 'factory', 'label' => 'Industrial Scrap'],
+    ['icon' => 'car', 'label' => 'Vehicle Scrap'],
 ];
 ?>
 
@@ -111,8 +106,8 @@ $scrapTypes = [
         <div class="sow-vnd-scrap-grid">
             <?php foreach ($scrapTypes as $type): ?>
             <div class="sow-vnd-scrap-card">
-                <div class="sow-vnd-scrap-img">
-                    <img src="<?= sow_img($type['img']) ?>" alt="<?= esc($type['label']) ?>" loading="lazy">
+                <div class="sow-vnd-scrap-icon-wrap">
+                    <?= sow_icon($type['icon']) ?>
                 </div>
                 <span><?= esc($type['label']) ?></span>
             </div>

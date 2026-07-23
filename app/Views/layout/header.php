@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sow-portal-root">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,26 +11,12 @@
 </head>
 <body class="min-h-screen flex flex-col sow-portal" style="background-color: var(--white);">
 
-<!-- Top Bar -->
-<div class="sow-top-bar sow-header-fixed" style="z-index: 1001;padding: 3px;">
-    <div class="sow-top-bar-inner">
-        <span class="sow-top-bar-tagline">India's Leading Scrap Collection & Recycling Platform</span>
-        <div class="sow-top-bar-links">
-            <a href="<?= site_url('rate-card') ?>">Rate Card</a>
-            <a href="tel:+918094141410" class="sow-top-bar-phone">
-                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                80941 41410
-            </a>
-        </div>
-    </div>
-</div>
-
 <!-- Main Navbar -->
-<header class="sow-header-fixed bg-white border-b sow-main-header" style="top: var(--sow-topbar-height, 36px); z-index: 1000; border-color: var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
-    <div class="sow-header-inner">
-        <nav class="sow-navbar">
+<header class="sow-header-fixed sow-main-header bg-white border-b" style="z-index: 1000; border-color: #bababa;">
+    <div class="sow-header-inner sow-header-inner--figma">
+        <nav class="sow-navbar sow-navbar--figma">
             <a href="<?= site_url('/') ?>" class="sow-navbar-logo">
-                <img src="<?= sow_img('logo.png') ?>" alt="Scrap on Wheels — Our Wheel, Your Wealth" class="sow-logo-img">
+                <img src="<?= sow_figma_icon('logo') ?>" alt="Scrap on Wheels — Our Wheel, Your Wealth" class="sow-logo-img sow-logo-img--figma">
             </a>
 
             <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition sow-mobile-toggle" aria-label="Menu">
@@ -39,20 +25,21 @@
                 </svg>
             </button>
 
-            <ul class="sow-navbar-menu hidden lg:flex items-center gap-1">
-                <li><a href="<?= site_url('/') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'home' ? 'active' : '' ?> px-3 py-2">Home</a></li>
-                <li><a href="<?= site_url('services') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'services' ? 'active' : '' ?> px-3 py-2">Services</a></li>
-                <li><a href="<?= site_url('vendors') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'vendors' ? 'active' : '' ?> px-3 py-2">Vendors</a></li>
-                <li><a href="<?= site_url('corporate-solutions') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'corporate' ? 'active' : '' ?> px-3 py-2">Corporate Solutions</a></li>
-                <li><a href="<?= site_url('resources') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'resources' ? 'active' : '' ?> px-3 py-2">Resources</a></li>
-                <li><a href="<?= site_url('about-us') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'about' ? 'active' : '' ?> px-3 py-2">About Us</a></li>
-                <li><a href="<?= site_url('contact') ?>" class="sow-nav-link <?= ($activeNav ?? '') === 'contact' ? 'active' : '' ?> px-3 py-2">Contact Us</a></li>
+            <ul class="sow-navbar-menu sow-navbar-menu--figma hidden lg:flex items-center">
+                <li><a href="<?= site_url('/') ?>" class="sow-nav-link sow-nav-link--figma <?= ($activeNav ?? '') === 'home' ? 'active' : '' ?>">Home</a></li>
+                <li class="sow-nav-dropdown">
+                    <a href="<?= site_url('services') ?>" class="sow-nav-link sow-nav-link--figma sow-nav-link--dropdown <?= ($activeNav ?? '') === 'services' ? 'active' : '' ?>">
+                        Services
+                        <img src="<?= sow_figma_icon('chevron-down') ?>" alt="" class="sow-nav-chevron" width="17" height="9">
+                    </a>
+                </li>
+                <li><a href="<?= site_url('about-us') ?>" class="sow-nav-link sow-nav-link--figma <?= ($activeNav ?? '') === 'about' ? 'active' : '' ?>">About</a></li>
             </ul>
 
-            <div class="sow-navbar-actions hidden lg:flex items-center gap-3">
-                <a href="<?= site_url('contact') ?>" class="sow-btn-primary px-4 py-2 text-sm">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    Book Pickup
+            <div class="sow-navbar-actions hidden lg:flex items-center">
+                <a href="<?= site_url('contact') ?>" class="sow-btn-contact">
+                    Contact us
+                    <img src="<?= sow_figma_icon('arrow-contact') ?>" alt="" class="sow-btn-contact-arrow" width="24" height="24">
                 </a>
             </div>
         </nav>
@@ -72,14 +59,13 @@
                     <ul class="space-y-1">
                         <li><a href="<?= site_url('/') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Home</a></li>
                         <li><a href="<?= site_url('services') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Services</a></li>
-                        <li><a href="<?= site_url('vendors') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Vendors</a></li>
-                        <li><a href="<?= site_url('corporate-solutions') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Corporate Solutions</a></li>
-                        <li><a href="<?= site_url('resources') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Resources</a></li>
-                        <li><a href="<?= site_url('about-us') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">About Us</a></li>
-                        <li><a href="<?= site_url('contact') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">Contact Us</a></li>
+                        <li><a href="<?= site_url('about-us') ?>" class="block px-4 py-3 rounded-lg font-medium hover:bg-gray-100" onclick="closeMobileMenu()">About</a></li>
                     </ul>
                     <div class="mt-6 pt-4 border-t">
-                        <a href="<?= site_url('contact') ?>" class="sow-btn-primary block text-center px-4 py-3 text-sm" onclick="closeMobileMenu()">Book Pickup</a>
+                        <a href="<?= site_url('contact') ?>" class="sow-btn-contact block text-center justify-center" onclick="closeMobileMenu()">
+                            Contact us
+                            <img src="<?= sow_figma_icon('arrow-contact') ?>" alt="" class="sow-btn-contact-arrow" width="24" height="24">
+                        </a>
                     </div>
                 </div>
             </div>

@@ -5,7 +5,37 @@
  */
 function sow_img(string $filename): string
 {
-    return base_url('image/' . rawurlencode($filename));
+    $parts = array_map('rawurlencode', explode('/', str_replace('\\', '/', $filename)));
+
+    return base_url('image/' . implode('/', $parts));
+}
+
+/**
+ * Returns a public URL for a Figma-exported icon in /public/image/home/
+ */
+function sow_figma_icon(string $name): string
+{
+    $icons = [
+        'logo'           => 'home/logo-figma.svg',
+        'chevron-down'   => 'home/icon-chevron-down.svg',
+        'arrow-right'    => 'home/icon-arrow-right.svg',
+        'arrow-contact'  => 'home/icon-arrow-contact.svg',
+        'apple'          => 'home/icon-apple.svg',
+        'android'        => 'home/icon-android.svg',
+        'leaf'           => 'home/icon-leaf.svg',
+        'leaf-badge'     => 'home/icon-leaf-badge.svg',
+        'truck'          => 'home/icon-truck.svg',
+        'price-tag'      => 'home/icon-price-tag.svg',
+        'recycle'        => 'home/icon-recycle.svg',
+        'time'           => 'home/icon-time.svg',
+        'box'            => 'home/icon-box.svg',
+        'users'          => 'home/icon-users.svg',
+        'recycle-green'  => 'home/icon-recycle-green.svg',
+        'time-green'     => 'home/icon-time-green.svg',
+        'box-green'      => 'home/icon-box-green.svg',
+    ];
+
+    return sow_img($icons[$name] ?? $name);
 }
 
 /**
@@ -20,6 +50,9 @@ function sow_icon(string $name): string
         'battery-recycle' => '<svg class="sow-service-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 10h16v8H4zM7 10V7a2 2 0 012-2h6a2 2 0 012 2v3"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14v3m0 0l-1.5-1.5M12 17l1.5-1.5"/></svg>',
         'car' => '<svg class="sow-service-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 17h8M8 17a2 2 0 11-4 0 2 2 0 014 0zm8 0a2 2 0 11-4 0 2 2 0 014 0zM5 11l2-4h10l2 4"/></svg>',
         'excavator' => '<svg class="sow-service-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17h16M6 17V9l4-3 4 3v8M14 17V12l3-2 3 2v5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 20h20"/></svg>',
+        'scrap-metal' => '<svg class="sow-scrap-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M6 7V5a2 2 0 012-2h8a2 2 0 012 2v2M8 11h8M8 15h8M6 19h12"/></svg>',
+        'plastic' => '<svg class="sow-scrap-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3h6l1 4H8l1-4zm-1 7h8l1 11H7L8 10z"/></svg>',
+        'paper' => '<svg class="sow-scrap-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6M8 4h5l5 5v11a1 1 0 01-1 1H8a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>',
         'building' => '<svg class="sow-service-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16M9 21V9h6v12"/></svg>',
         'calendar' => '<svg class="sow-step-icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>',
         'scale' => '<svg class="sow-step-icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v18M7 8h10M5 12h14M9 16h6"/></svg>',

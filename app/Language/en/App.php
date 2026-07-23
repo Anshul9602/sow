@@ -7,7 +7,7 @@ return [
 
     'contactTitle'       => 'Contact Us',
     'contactCompany'     => 'Scrap on Wheels Global Pvt. Ltd.',
-    'contactAddress'     => 'Pune, Maharashtra, India',
+    'contactAddress'     => 'Mansarovar, Jaipur, Rajasthan, India',
     'contactPhone'       => '80941 41410',
     'contactEmail'       => 'info@scraponwheels.com',
     'contactWebsite'     => 'www.scraponwheels.com',
