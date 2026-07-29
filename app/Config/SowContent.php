@@ -55,6 +55,26 @@ class SowContent
         ];
     }
 
+    public static function homeHeroTypingWords(): array
+    {
+        return [
+            'Scrap & Recycling',
+            'Metal Trading',
+            'E-Waste',
+            'Industrial Scrap',
+        ];
+    }
+
+    public static function homeHeroQuotes(): array
+    {
+        return [
+            'Reliable scrap collection and responsible recycling for homes, businesses, industries, and institutions.',
+            'Connect with verified vendors and get fair, transparent market rates across India.',
+            'Schedule doorstep pickup in minutes — fast, simple, and hassle-free.',
+            'Turn waste into value while building a cleaner, greener tomorrow.',
+        ];
+    }
+
     public static function homeFeaturedServices(): array
     {
         return [
@@ -89,32 +109,32 @@ class SowContent
     {
         return [
             [
-                'image' => 'services/service-scrap.png',
+                'image' => 'home/service-scrap.png',
                 'title' => 'Scrap Collection',
                 'desc'  => 'Convenient pickup for paper, metal, plastic, textile, and more.',
             ],
             [
-                'image' => 'services/service-ewaste.png',
+                'image' => 'home/service-ewaste.png',
                 'title' => 'E-Waste Recycling',
                 'desc'  => 'Safe disposal of electronic devices through authorized recyclers.',
             ],
             [
-                'image' => 'services/service-industrial.png',
+                'image' => 'home/service-industrial.png',
                 'title' => 'Industrial Scrap',
                 'desc'  => 'Bulk scrap collection for factories, warehouses, and industries.',
             ],
             [
-                'image' => 'services/service-battery.png',
+                'image' => 'home/service-battery.png',
                 'title' => 'Battery Recycling',
                 'desc'  => 'Responsible collection and recycling of industrial and commercial batteries.',
             ],
             [
-                'image' => 'services/service-vehicle.png',
+                'image' => 'home/service-vehicle.png',
                 'title' => 'Vehicle Scrapping',
                 'desc'  => 'Legal and environmentally compliant vehicle disposal.',
             ],
             [
-                'image' => 'services/service-demolition.png',
+                'image' => 'home/service-demolition.png',
                 'title' => 'Demolition Scrap',
                 'desc'  => 'Collection of recyclable materials from construction and demolition sites.',
             ],
@@ -155,5 +175,39 @@ class SowContent
                 'desc'  => 'Our dedicated support team is always available to assist you at every step of your journey. From vendor registration and account verification to resolving queries and helping you connect with the right buyers, we provide prompt and personalized assistance. Whether you need technical support, business guidance, or help using the platform, we\'re committed to ensuring a smooth, reliable, and successful experience with Scrap on Wheels.',
             ],
         ];
+    }
+
+    public static function aboutTeam(): array
+    {
+        return [
+            [
+                'name'  => 'Mehul Biyani',
+                'role'  => 'Founder & CEO',
+                'desc'  => 'Digitizing India\'s recycling industry through innovation.',
+                'image' => 'mheul.jpeg',
+            ],
+            [
+                'name'  => 'Hardik Ghori',
+                'role'  => 'Co-Founder & COO',
+                'desc'  => 'Leading operations, partnerships, and nationwide business expansion.',
+                'image' => 'hardik.jpeg',
+            ],
+            [
+                'name'  => 'Ronak Vaya',
+                'role'  => 'Chief Technology Officer',
+                'desc'  => 'A secure, scalable platform for seamless scrap trading.',
+                'image' => 'ronak.jpeg',
+            ],
+        ];
+    }
+
+    public static function appStoreUrlIos(): string
+    {
+        return 'https://apps.apple.com/in/app/scrap-on-wheels-trader/id6670477932';
+    }
+
+    public static function appStoreUrlAndroid(): string
+    {
+        return 'https://play.google.com/store/apps/details?id=com.scraponwheelscollectorsv1.app';
     }
 }

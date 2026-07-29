@@ -39,6 +39,41 @@ function sow_figma_icon(string $name): string
 }
 
 /**
+ * App Store URL for iOS.
+ */
+function sow_app_ios_url(): string
+{
+    return \Config\SowContent::appStoreUrlIos();
+}
+
+/**
+ * Google Play URL for Android.
+ */
+function sow_app_android_url(): string
+{
+    return \Config\SowContent::appStoreUrlAndroid();
+}
+
+/**
+ * WhatsApp chat URL for the business number.
+ */
+function sow_whatsapp_url(?string $message = null): string
+{
+    $phone = preg_replace('/\D+/', '', lang('App.contactWhatsApp'));
+    $url   = 'https://wa.me/' . $phone;
+
+    if ($message === null) {
+        $message = lang('App.contactWhatsAppMessage');
+    }
+
+    if ($message !== '') {
+        $url .= '?text=' . rawurlencode($message);
+    }
+
+    return $url;
+}
+
+/**
  * Returns inline SVG icon markup for portal pages.
  */
 function sow_icon(string $name): string

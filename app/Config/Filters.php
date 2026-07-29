@@ -58,7 +58,7 @@ class Filters extends BaseFilters
         'after' => [
             // 'pagecache',
             // 'performance',
-            'toolbar', // Debug Toolbar
+            // 'toolbar', // Disabled — hides CodeIgniter debug icon on live site
         ],
     ];
 
@@ -104,8 +104,8 @@ class Filters extends BaseFilters
      *
      * @var array<string, array<string, list<string>>>
      */
-    public array $filters = ['jwt' => ['before' => ['api/*']],];
+    public array $filters = [
+        'csrf' => ['before' => ['contact']],
+        'jwt'  => ['before' => ['api/*']],
+    ];
 }
-// public $filters = [
-//     'jwt' => ['before' => ['api/*']],
-// ];

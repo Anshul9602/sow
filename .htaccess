@@ -1,12 +1,15 @@
-# Scrap on Wheels — project root (/demo/ on live server)
-# Upload this file to the same folder as app/, public/, system/
+# Scrap on Wheels — CodeIgniter 4 project root (public_html)
+# Upload alongside: app/, public/, system/, writable/
 
 DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Route requests into public/ (hide public from URL)
-    RewriteRule ^$ public/ [L]
-    RewriteRule ^((?!public/).*)$ public/$1 [L,NC]
+    # Block direct web access to application folders
+    RedirectMatch 403 ^/(app|system|writable|vendor|tests|tools)(/|$)
+
+    # Send requests to the public folder (hide /public from URL)
+    RewriteCond %{REQUEST_URI} !^/public/ [NC]
+    RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

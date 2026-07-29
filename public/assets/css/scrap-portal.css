@@ -1604,6 +1604,36 @@ body.sow-portal {
     background: rgba(255, 255, 255, 0.25);
 }
 
+/* Fixed WhatsApp chat button */
+.sow-whatsapp-float {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1100;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    background: #25d366;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sow-whatsapp-float:hover {
+    color: #ffffff;
+    transform: scale(1.06);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.sow-whatsapp-float-icon {
+    width: 2rem;
+    height: 2rem;
+    fill: currentColor;
+}
+
 main.sow-main {
     padding-top: 0;
 }
@@ -1812,7 +1842,7 @@ section {
     }
 
     .sow-logo-img {
-        height: 40px;
+        height: 40px !important;
         max-width: 160px;
     }
 
@@ -2899,6 +2929,165 @@ section {
     padding-bottom: 4rem;
 }
 
+/* Contact page — Figma layout */
+.sow-contact-hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.sow-contact-form-section {
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+    background: #ffffff;
+}
+
+.sow-contact-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+}
+
+.sow-contact-form-card,
+.sow-contact-side-card {
+    background: #f7f7f7;
+    border-radius: 0.75rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.sow-contact-form-heading h2,
+.sow-contact-side-card h2 {
+    margin: 0 0 0.75rem;
+    font-size: var(--sow-heading-section);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #000000;
+}
+
+.sow-contact-form-heading p,
+.sow-contact-side-card > p {
+    margin: 0 0 1.5rem;
+    font-size: var(--sow-font-base);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #000000;
+}
+
+.sow-contact-side-company {
+    margin: -0.5rem 0 1.25rem;
+    font-size: var(--sow-font-base);
+    font-weight: 600;
+    color: #158f8a;
+}
+
+.sow-contact-alert {
+    margin-bottom: 1.25rem;
+    padding: 0.875rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.sow-contact-alert--success {
+    background: #eef3e8;
+    color: #0f2e2c;
+    border: 1px solid #158f8a;
+}
+
+.sow-contact-alert--error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.sow-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.sow-contact-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.sow-contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sow-contact-field label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #000000;
+}
+
+.sow-contact-field input,
+.sow-contact-field select,
+.sow-contact-field textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid #bababa;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: var(--sow-font-base);
+    font-weight: 500;
+    color: #000000;
+    line-height: 1.4;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sow-contact-field input:focus,
+.sow-contact-field select:focus,
+.sow-contact-field textarea:focus {
+    outline: none;
+    border-color: #158f8a;
+    box-shadow: 0 0 0 3px rgba(21, 143, 138, 0.15);
+}
+
+.sow-contact-field textarea {
+    resize: vertical;
+    min-height: 8rem;
+}
+
+.sow-contact-field-error {
+    font-size: 0.8125rem;
+    color: #b91c1c;
+    line-height: 1.4;
+}
+
+.sow-contact-form-submit {
+    align-self: flex-start;
+    border: none;
+    cursor: pointer;
+    padding: 1rem 1.75rem;
+    font-size: 1.125rem;
+}
+
+.sow-contact-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sow-contact-app-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.sow-contact-app-card .sow-btn-app-store {
+    width: 100%;
+    justify-content: center;
+    font-size: 1rem;
+    padding: 0.875rem 1.25rem;
+}
+
 /* Legal pages */
 .sow-legal-section {
     background: var(--background);
@@ -3062,6 +3251,10 @@ section {
 @media (max-width: 1024px) {
     .sow-contact-quick-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sow-contact-form-grid {
+        grid-template-columns: 1fr;
     }
 
     .sow-contact-main-grid {
@@ -3579,6 +3772,8 @@ section {
     justify-content: flex-end;
     padding: 0;
     overflow: visible;
+    position: relative;
+    z-index: 2;
 }
 
 .sow-hero--figma.sow-header-offset {
@@ -3625,7 +3820,7 @@ section {
 
 .sow-hero--figma .sow-hero-badge {
     position: absolute;
-    z-index: 10;
+    z-index: 20;
 }
 
 .sow-hero-badge {
@@ -3686,9 +3881,105 @@ section {
     color: #ffffff;
 }
 
-.sow-hero-title--figma span {
+.sow-hero-title--figma>span {
     display: block;
     color: #ffffff;
+}
+
+.sow-hero-title-line {
+    display: block;
+}
+
+.sow-hero-typing-wrap,
+.sow-hero-typing,
+.sow-hero-typing-cursor,
+.sow-hero-title-suffix {
+    display: inline;
+    vertical-align: baseline;
+}
+
+.sow-hero-typing-wrap {
+    white-space: nowrap;
+}
+
+.sow-hero-typing-cursor {
+    margin-left: 2px;
+    font-weight: 400;
+    animation: sow-typing-cursor 0.75s step-end infinite;
+}
+
+.sow-hero-title-suffix {
+    white-space: normal;
+}
+
+@keyframes sow-typing-cursor {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.sow-hero-quotes {
+    position: relative;
+    width: 100%;
+    max-width: 42.75rem;
+    min-height: 4.5rem;
+    overflow: hidden;
+}
+
+.sow-hero-quote {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    font-size: var(--sow-font-base);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #ffffff;
+    opacity: 0;
+    transform: translateY(110%);
+    pointer-events: none;
+}
+
+.sow-hero-quote.is-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sow-hero-quote.is-leaving {
+    animation: sow-quote-out 0.55s ease forwards;
+}
+
+.sow-hero-quote.is-entering {
+    animation: sow-quote-in 0.55s ease forwards;
+}
+
+@keyframes sow-quote-in {
+    from {
+        opacity: 0;
+        transform: translateY(110%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sow-quote-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-110%);
+    }
 }
 
 .sow-hero-desc {
@@ -3788,7 +4079,7 @@ section {
 .sow-benefits-bar {
     margin-top: 8%;
     position: relative;
-    z-index: 5;
+    z-index: 1;
     padding: 1.5rem 0 1rem;
     background: #ffffff;
 }
@@ -4106,6 +4397,199 @@ section {
     display: block;
 }
 
+/* App download banner (Figma 3169:1892) */
+.sow-app-download-banner {
+    background: #158f8a;
+    overflow: hidden;
+}
+
+.sow-app-download-inner {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(300px, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4.5vw, 5rem);
+    min-height: min(720px, 90vh);
+}
+
+.sow-app-download-content {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    color: #ffffff;
+    z-index: 2;
+}
+
+.sow-app-download-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.35em;
+    row-gap: 0.25rem;
+    max-width: 47rem;
+}
+
+.sow-app-download-title-line {
+    display: inline;
+}
+
+.sow-app-download-title-brand {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    vertical-align: middle;
+}
+
+.sow-app-download-title-logo {
+    width: clamp(5.5rem, 10vw, 8.4375rem);
+    height: auto;
+    display: block;
+    filter: brightness(0) invert(1);
+}
+
+.sow-app-download-title-brand span {
+    font-size: clamp(0.6875rem, 1.2vw, 0.8575rem);
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: capitalize;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.sow-app-download-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1rem, 3.5vw, 3.5rem);
+    align-items: stretch;
+}
+
+.sow-btn-app-store {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    min-height: 5.25rem;
+    padding: 1.5rem 2rem;
+    border-radius: 4px;
+    font-size: clamp(1rem, 1.8vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 2px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.2s ease;
+}
+
+.sow-btn-app-store img {
+    width: 2.375rem;
+    height: 2.375rem;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.sow-btn-app-store--ios {
+    background: #000000;
+    color: #ffffff;
+}
+
+.sow-btn-app-store--ios:hover {
+    opacity: 0.92;
+    color: #ffffff;
+}
+
+.sow-btn-app-store--android {
+    background: #fefefe;
+    color: #000000;
+}
+
+.sow-btn-app-store--android img {
+    filter: brightness(0);
+}
+
+.sow-btn-app-store--android:hover {
+    opacity: 0.92;
+    color: #000000;
+}
+
+.sow-app-download-phones {
+    position: relative;
+    min-height: clamp(22rem, 42vw, 36rem);
+    width: 100%;
+    max-width: 40rem;
+    justify-self: end;
+}
+
+.sow-app-download-phone {
+    position: absolute;
+    width: min(100%, 24.375rem);
+    aspect-ratio: 618 / 1292;
+    border: 10px solid #000000;
+    border-radius: 5.25rem 5.25rem 2.625rem 2.625rem;
+    overflow: hidden;
+    background: #000000;
+}
+
+.sow-app-download-phone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.sow-app-download-phone--back {
+    right: 0;
+    top: 8%;
+    opacity: 0.14;
+    z-index: 1;
+}
+
+.sow-app-download-phone--front {
+    left: 0;
+    top: 0;
+    z-index: 2;
+}
+
+.sow-app-download-phone-badge {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    padding: 1.375rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    z-index: 3;
+    min-width: 8.5rem;
+}
+
+.sow-app-download-phone-badge img {
+    width: 7.3125rem;
+    height: auto;
+    object-fit: contain;
+}
+
+.sow-app-download-phone-badge span {
+    font-size: 0.714rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #158f8a;
+    text-transform: capitalize;
+    white-space: nowrap;
+    line-height: 1;
+}
+
 .sr-only {
     position: absolute;
     width: 1px;
@@ -4146,9 +4630,47 @@ section {
     .sow-sustainability-img {
         justify-self: center;
     }
+
+    .sow-app-download-inner {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .sow-app-download-phones {
+        justify-self: center;
+        max-width: 22rem;
+        min-height: 20rem;
+        margin: 0 auto;
+    }
+
+    .sow-app-download-btns {
+        flex-direction: column;
+    }
+
+    .sow-btn-app-store {
+        width: 100%;
+        white-space: normal;
+    }
+}
+
+.sow-app-download-title-line {
+    color: black;
 }
 
 @media (max-width: 1024px) {
+    .sow-app-download-title-line {
+        color: black;
+        font-size: 20px;
+    }
+
+    .sow-sustainability-heading h2 {
+        font-size: 20px;
+    }
+
+    .sow-sustainability-text {
+        font-size: 14px;
+    }
+
     :root {
         --sow-header-height: 80px;
     }
@@ -4167,6 +4689,10 @@ section {
                 rgba(21, 143, 138, 0.72) 35%,
                 rgba(15, 46, 44, 0.45) 65%,
                 rgba(15, 46, 44, 0.2) 100%);
+    }
+
+    .sow-home-services-heading h2 {
+        font-size: 20px;
     }
 
     .sow-hero--figma.sow-header-offset {
@@ -4251,26 +4777,48 @@ section {
     }
 
     .sow-hero--figma.sow-header-offset {
-        min-height: min(640px, 100svh);
+        min-height: 100svh;
+        min-height: 100dvh;
         padding-top: calc(var(--sow-header-height) + 0.5rem);
         padding-bottom: 5rem;
     }
 
+    .sow-hero--figma::before {
+        background: linear-gradient(180deg,
+                rgba(21, 143, 138, 0.82) 0%,
+                rgba(21, 143, 138, 0.65) 40%,
+                rgba(15, 46, 44, 0.35) 70%,
+                rgba(15, 46, 44, 0.15) 100%);
+    }
+
+    .sow-hero-video {
+        object-fit: cover;
+        object-position: center center;
+        width: 100%;
+        height: 100%;
+    }
+
     .sow-hero-inner {
         padding: 1.25rem 1rem 4.75rem;
+        flex: 1;
+        align-items: flex-end;
     }
 
     .sow-hero-content--figma {
         gap: 1.25rem;
     }
 
+    .sow-hero-quotes {
+        min-height: 3.75rem;
+    }
+
     .sow-hero-title--figma {
-        font-size: var(--sow-heading-page);
+        font-size: 22px;
         line-height: 1.12;
     }
 
-    .sow-hero-desc {
-        font-size: var(--sow-font-base);
+    .sow-hero-quote {
+        font-size: 14px;
         line-height: 1.45;
     }
 
@@ -4342,6 +4890,23 @@ section {
         padding-right: 1rem;
     }
 
+    .sow-vendor-banner-content h2 {
+        font-size: 20px;
+    }
+
+    .sow-business-banner-content h2 {
+        font-size: 20px;
+    }
+
+    .sow-business-features li span {
+        font-size: 14px;
+    }
+
+    .sow-vendor-banner-content>p,
+    .sow-business-banner-content>p {
+        font-size: 14px;
+    }
+
     .sow-home-services {
         padding: 1.25rem 0 3rem;
     }
@@ -4351,11 +4916,98 @@ section {
     }
 
     .sow-home-service-card-body h3 {
-        font-size: var(--sow-heading-card);
+        font-size: 18px;
     }
 
     .sow-home-service-card-body p {
-        font-size: var(--sow-font-base);
+        font-size: 14px;
+    }
+
+    /* About, Services & Contact — match home mobile typography */
+    .sow-about-hero-title,
+    .sow-page-hero-title {
+        font-size: 22px !important;
+        line-height: 1.12;
+    }
+
+    .sow-about-intro-heading,
+    .sow-about-vm-heading,
+    .sow-about-team-title,
+    .sow-contact-info-card .sow-section-heading--left h2,
+    .sow-contact-action-card .sow-section-heading--left h2,
+    .sow-page-cta-content h2 {
+        font-size: 20px !important;
+        line-height: 1.08;
+    }
+
+    .sow-about-team-info h3,
+    .sow-contact-quick-card h3 {
+        font-size: 18px !important;
+        line-height: 1.08;
+    }
+
+    .sow-about-hero-desc,
+    .sow-about-intro-text p,
+    .sow-about-intro-panel-content p,
+    .sow-about-vm-card p,
+    .sow-about-vm-list li,
+    .sow-about-team-heading>p,
+    .sow-about-team-role,
+    .sow-about-team-desc,
+    .sow-page-hero-sub,
+    .sow-contact-quick-card p,
+    .sow-contact-quick-card a,
+    .sow-contact-action-text,
+    .sow-contact-form-heading p,
+    .sow-contact-side-card > p,
+    .sow-contact-field input,
+    .sow-contact-field select,
+    .sow-contact-field textarea,
+    .sow-contact-info-list li,
+    .sow-page-cta-content p {
+        font-size: 14px !important;
+        line-height: 1.5;
+    }
+
+    .sow-contact-form-heading h2,
+    .sow-contact-side-card h2 {
+        font-size: 20px !important;
+        line-height: 1.08;
+    }
+
+    .sow-contact-form-grid,
+    .sow-contact-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .sow-contact-hero-btns {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .sow-contact-form-submit {
+        width: 100%;
+    }
+
+    .sow-contact-page-hero {
+        min-height: min(28rem, 80svh);
+    }
+
+    .sow-contact-quick {
+        margin-top: 0;
+        padding-top: 2rem;
+    }
+
+    .sow-whatsapp-float {
+        right: 1rem;
+        bottom: 1rem;
+        width: 3.25rem;
+        height: 3.25rem;
+    }
+
+    .sow-whatsapp-float-icon {
+        width: 1.75rem;
+        height: 1.75rem;
     }
 }
 
@@ -4426,5 +5078,402 @@ section {
 
     .sow-services-page-row {
         gap: 2rem;
+    }
+}
+
+/* ========== About Page (Figma 3155:4) ========== */
+.sow-about-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: min(67.5rem, 100vh);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #0f2e2c;
+}
+
+.sow-about-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.sow-about-hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% center;
+}
+
+.sow-about-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(61deg,
+            rgba(21, 143, 138, 0.92) 28.6%,
+            rgba(21, 143, 138, 0.45) 48%,
+            rgba(21, 143, 138, 0.08) 63.7%,
+            rgba(21, 143, 138, 0) 72%);
+}
+
+.sow-about-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: clamp(3rem, 6vw, 6.25rem) clamp(1rem, 5.3vw, 6.3125rem);
+    box-sizing: border-box;
+}
+
+.sow-about-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3rem;
+    max-width: 40.1875rem;
+    width: 100%;
+}
+
+.sow-about-hero-title {
+    margin: 0;
+    font-size: var(--sow-heading-page);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    max-width: 100%;
+}
+
+.sow-about-hero-line {
+    width: 30rem;
+    max-width: 100%;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+
+.sow-about-hero-desc {
+    margin: 0;
+    font-size: var(--sow-font-base);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #ffffff;
+    max-width: 37.5rem;
+}
+
+.sow-about-intro {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background: #ffffff;
+}
+
+.sow-about-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.1fr);
+    align-items: stretch;
+    gap: clamp(2rem, 4vw, 3rem);
+}
+
+.sow-about-intro-heading {
+    margin: 0 0 3rem;
+    font-size: var(--sow-heading-section);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #000000;
+}
+
+.sow-about-intro-heading span {
+    display: block;
+}
+
+.sow-about-intro-heading-accent {
+    color: #158f8a;
+}
+
+.sow-about-intro-text p {
+    margin: 0 0 1.25rem;
+    font-size: var(--sow-font-base);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #000000;
+    max-width: 43rem;
+}
+
+.sow-about-intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+.sow-about-intro-panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 33.625rem;
+    padding: clamp(2rem, 5vw, 5rem);
+    background: #158f8a;
+    border-radius: 0.75rem 0 0 0.75rem;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+.sow-about-intro-panel-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    max-width: 27rem;
+}
+
+.sow-about-intro-panel-content p {
+    margin: 0 0 1.25rem;
+    font-size: var(--sow-font-base);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+.sow-about-intro-panel-content p:last-child {
+    margin-bottom: 0;
+}
+
+.sow-about-intro-panel-graphic {
+    position: absolute;
+    right: -2rem;
+    bottom: -2rem;
+    width: min(55%, 31rem);
+    height: auto;
+    opacity: 0.35;
+    pointer-events: none;
+    object-fit: contain;
+}
+
+.sow-about-vm {
+    padding: 0 0 clamp(3rem, 6vw, 5rem);
+    background: #ffffff;
+}
+
+.sow-about-vm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.5rem, 3vw, 4rem);
+    max-width: 107.25rem;
+    margin: 0 auto;
+}
+
+.sow-about-vm-card {
+    background: #f7f7f7;
+    border-radius: 0.75rem;
+    padding: clamp(2rem, 4vw, 4rem) clamp(2rem, 4vw, 4rem);
+    min-height: 31.75rem;
+}
+
+.sow-about-vm-heading {
+    margin: 0 0 3rem;
+    font-size: var(--sow-heading-section);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #000000;
+}
+
+.sow-about-vm-heading-accent {
+    color: #158f8a;
+}
+
+.sow-about-vm-line {
+    width: 13.1875rem;
+    border: none;
+    border-top: 1px solid #bababa;
+    margin: 0 0 3rem;
+}
+
+.sow-about-vm-card p {
+    margin: 0;
+    font-size: var(--sow-font-base);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #000000;
+    max-width: 40rem;
+}
+
+.sow-about-vm-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sow-about-vm-list li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.35rem;
+    font-size: var(--sow-font-base);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #000000;
+}
+
+.sow-about-vm-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #158f8a;
+    font-weight: 700;
+}
+
+.sow-about-team {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background: #ffffff;
+}
+
+.sow-about-team-heading {
+    text-align: center;
+    max-width: 56.4375rem;
+    margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.sow-about-team-title {
+    margin: 0 0 2.5rem;
+    font-size: var(--sow-heading-section);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #000000;
+}
+
+.sow-about-team-title-accent {
+    color: #158f8a;
+}
+
+.sow-about-team-heading>p {
+    margin: 0;
+    font-size: var(--sow-font-base);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #000000;
+}
+
+.sow-about-team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(2rem, 8vw, 9.4375rem);
+    max-width: 99.3125rem;
+    margin: 0 auto;
+}
+
+.sow-about-team-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    text-align: center;
+}
+
+.sow-about-team-photo {
+    width: min(100%, 21.25rem);
+    aspect-ratio: 1;
+    background: #f7f7f7;
+    border-radius: 0.75rem;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.sow-about-team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.sow-about-team-info h3 {
+    margin: 0;
+    font-size: var(--sow-heading-card);
+    font-weight: 600;
+    line-height: 1.2;
+    color: #000000;
+}
+
+.sow-about-team-role {
+    margin: 0.5rem 0 0;
+    font-size: var(--sow-font-lead);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #000000;
+}
+
+.sow-about-team-desc {
+    margin: 2rem 0 0;
+    font-size: var(--sow-font-base);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #000000;
+    max-width: 25.5625rem;
+}
+
+@media (max-width: 1200px) {
+    .sow-about-intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sow-about-intro-panel {
+        border-radius: 0.75rem;
+    }
+
+    .sow-about-vm-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sow-about-vm-card {
+        min-height: auto;
+    }
+
+    .sow-about-team-grid {
+        grid-template-columns: 1fr;
+        max-width: 26.8125rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .sow-about-hero {
+        min-height: min(32rem, 85svh);
+    }
+
+    .sow-about-hero-inner {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .sow-about-hero-copy {
+        gap: 1.5rem;
+        max-width: 100%;
+    }
+
+    .sow-about-hero-line {
+        width: 12rem;
+    }
+
+    .sow-about-intro-heading,
+    .sow-about-vm-heading,
+    .sow-about-team-title {
+        margin-bottom: 1.5rem;
+    }
+
+    .sow-about-vm-line {
+        margin-bottom: 1.5rem;
+    }
+
+    .sow-about-intro-panel {
+        min-height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sow-about-intro-panel-graphic {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 70%;
+        margin: 1rem auto 0;
+        opacity: 0.25;
     }
 }

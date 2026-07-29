@@ -17,7 +17,14 @@ class App extends BaseConfig
      * E.g., http://example.com/
      */
     // public string $baseURL = 'https://asayjewels.com/demoj/public/';
-   public string $baseURL = 'https://scraponwheels.com/demo/';
+   public string $baseURL = '';
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        $this->baseURL = env('app.baseURL', 'http://localhost:8080/');
+    }
 
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.

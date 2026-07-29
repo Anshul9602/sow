@@ -48,7 +48,7 @@ class Email extends BaseConfig
     /**
      * SMTP Timeout (in seconds)
      */
-    public int $SMTPTimeout = 5;
+    public int $SMTPTimeout = 30;
 
     /**
      * Enable persistent SMTP connections
@@ -118,4 +118,19 @@ class Email extends BaseConfig
      * Enable notify message from server
      */
     public bool $DSN = false;
+
+    /**
+     * Inbox that receives contact form submissions.
+     * Falls back to fromEmail when email.contactTo is not set in .env
+     */
+    public string $contactTo = '';
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        if ($this->contactTo === '') {
+            $this->contactTo = env('email.contactTo', $this->fromEmail);
+        }
+    }
 }

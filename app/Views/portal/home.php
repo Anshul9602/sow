@@ -4,6 +4,8 @@ use Config\SowContent;
 $benefits = SowContent::homeBenefits();
 $featuredServices = SowContent::homeFeaturedServices();
 $businessFeatures = SowContent::businessFeatures();
+$heroQuotes = SowContent::homeHeroQuotes();
+$heroTypingWords = SowContent::homeHeroTypingWords();
 ?>
 
 <!-- Hero Section -->
@@ -14,13 +16,22 @@ $businessFeatures = SowContent::businessFeatures();
     <div class="sow-hero-inner">
         <div class="sow-hero-content sow-hero-content--figma">
             <h1 class="sow-hero-title sow-hero-title--figma">
-                <span>India's Smart</span>
-                <span>Scrap &amp; Recycling Platform</span>
+                <span class="sow-hero-title-top">India's Smart</span>
+                <span class="sow-hero-title-line">
+                    <span class="sow-hero-typing-wrap">
+                        <span class="sow-hero-typing" data-typing-words='<?= esc(json_encode($heroTypingWords), 'attr') ?>' aria-hidden="true"></span><span class="sow-hero-typing-cursor" aria-hidden="true">|</span>
+                    </span><span class="sow-hero-title-suffix"> Platform</span>
+                    <span class="sr-only"><?= esc(implode(', ', $heroTypingWords)) ?> Platform</span>
+                </span>
             </h1>
-            <p class="sow-hero-desc">Reliable scrap collection and responsible recycling for homes, businesses, industries, and institutions.</p>
+            <div class="sow-hero-quotes" data-quotes='<?= esc(json_encode($heroQuotes), 'attr') ?>'>
+                <?php foreach ($heroQuotes as $index => $quote): ?>
+                <p class="sow-hero-quote<?= $index === 0 ? ' is-active' : '' ?>"><?= esc($quote) ?></p>
+                <?php endforeach; ?>
+            </div>
             <div class="sow-hero-btns sow-hero-btns--figma">
                 <a href="<?= site_url('contact') ?>" class="sow-btn-figma-primary">Request a Pickup</a>
-                <a href="<?= site_url('resources') ?>" class="sow-btn-figma-dark">
+                <a href="#download-app" class="sow-btn-figma-dark">
                     <span class="sow-btn-figma-dark-icons">
                         <img src="<?= sow_figma_icon('apple') ?>" alt="" width="38" height="38">
                         <img src="<?= sow_figma_icon('android') ?>" alt="" width="38" height="38">
@@ -136,6 +147,44 @@ $businessFeatures = SowContent::businessFeatures();
             <p class="sow-sustainability-text">Every collection helps reduce waste, conserve resources and build a cleaner, greener future for generations to come.</p>
             <div class="sow-sustainability-img">
                 <img src="<?= sow_img('home/sustainability-plant.png') ?>" alt="Green seedling representing sustainability">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Download App Banner (Figma 3169:1892) -->
+<section id="download-app" class="sow-app-download-banner">
+    <div class="sow-app-download-inner">
+        <div class="sow-app-download-content">
+            <h2 class="sow-app-download-title">
+                <span class="sow-app-download-title-line">Download the</span>
+                <span class="sow-app-download-title-brand">
+                    <img src="<?= sow_figma_icon('logo') ?>" alt="Scrap On Wheels" class="sow-app-download-title-logo" width="135" height="59">
+                    <span>Scrap On Wheels</span>
+                </span>
+                <span class="sow-app-download-title-line">App Now!</span>
+            </h2>
+            <div class="sow-app-download-btns">
+                <a href="<?= esc(sow_app_ios_url()) ?>" class="sow-btn-app-store sow-btn-app-store--ios" target="_blank" rel="noopener noreferrer">
+                    <img src="<?= sow_figma_icon('apple') ?>" alt="" width="38" height="38">
+                    Download for ios
+                </a>
+                <a href="<?= esc(sow_app_android_url()) ?>" class="sow-btn-app-store sow-btn-app-store--android" target="_blank" rel="noopener noreferrer">
+                    <img src="<?= sow_figma_icon('android') ?>" alt="" width="38" height="38">
+                    Download for Android
+                </a>
+            </div>
+        </div>
+        <div class="sow-app-download-phones" aria-hidden="true">
+            <div class="sow-app-download-phone sow-app-download-phone--back">
+                <img src="<?= sow_img('home/app-mockup.png') ?>" alt="">
+            </div>
+            <div class="sow-app-download-phone sow-app-download-phone--front">
+                <img src="<?= sow_img('home/app-mockup.png') ?>" alt="">
+                <div class="sow-app-download-phone-badge">
+                    <img src="<?= sow_figma_icon('logo') ?>" alt="" width="117" height="51">
+                    <span>Scrap On Wheels</span>
+                </div>
             </div>
         </div>
     </div>

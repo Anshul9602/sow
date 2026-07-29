@@ -13,32 +13,39 @@ $contactDetails = [
     ['icon' => 'globe', 'text' => lang('App.contactWebsite')],
     ['icon' => 'clock', 'text' => lang('App.contactHours')],
 ];
+
+$subjects = [
+    'general'   => lang('App.contactSubjectGeneral'),
+    'pickup'    => lang('App.contactSubjectPickup'),
+    'vendor'    => lang('App.contactSubjectVendor'),
+    'corporate' => lang('App.contactSubjectCorporate'),
+    'other'     => lang('App.contactSubjectOther'),
+];
+
+$errors = is_array($errors ?? null) ? $errors : [];
 ?>
 
 <!-- Contact Hero -->
-<section class="sow-page-hero sow-contact-hero sow-header-offset" style="background-image: url('<?= sow_img('home bannerbg.png') ?>');">
-    <div class="container mx-auto px-4 sow-page-hero-body">
-        <div class="sow-page-hero-content">
-            <h1 class="sow-page-hero-title">
-                <span class="sow-hero-title-green"><?= esc(lang('App.contactTitle')) ?></span>
-            </h1>
-            <p class="sow-page-hero-sub">Have questions about scrap pickup, vendor registration, or corporate solutions? Our support team is ready to help.</p>
-            <div class="sow-page-hero-btns">
-                <a href="tel:+918094141410" class="sow-btn-hero-primary">
-                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                    Call Helpline
-                </a>
-                <a href="mailto:info@scraponwheels.com" class="sow-btn-hero-light">
-                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    Email Us
-                </a>
+<section class="sow-contact-page-hero sow-about-hero sow-header-offset">
+    <div class="sow-about-hero-media" aria-hidden="true">
+        <img src="<?= sow_img('about/about-hero-bg.png') ?>" alt="">
+    </div>
+    <div class="sow-about-hero-overlay" aria-hidden="true"></div>
+    <div class="sow-about-hero-inner">
+        <div class="sow-about-hero-copy">
+            <h1 class="sow-about-hero-title"><?= esc(lang('App.contactTitle')) ?></h1>
+            <hr class="sow-about-hero-line">
+            <p class="sow-about-hero-desc"><?= esc(lang('App.contactHeroDesc')) ?></p>
+            <div class="sow-contact-hero-btns">
+                <a href="tel:+918094141410" class="sow-btn-figma-primary">Call Helpline</a>
+                <a href="mailto:info@scraponwheels.com" class="sow-btn-figma-dark">Email Us</a>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Quick Contact -->
-<section class="sow-page-section sow-contact-quick">
+<section class="sow-contact-quick">
     <div class="container mx-auto px-4">
         <div class="sow-contact-quick-grid">
             <?php foreach ($quickContacts as $item): ?>
@@ -56,50 +63,128 @@ $contactDetails = [
     </div>
 </section>
 
-<!-- Contact Details -->
-<section class="sow-page-section sow-contact-main">
+<!-- Contact Form & Info -->
+<section class="sow-contact-form-section">
     <div class="container mx-auto px-4">
-        <div class="sow-contact-main-grid">
-            <div class="sow-page-card sow-contact-info-card">
-                <div class="sow-section-heading sow-section-heading--left">
-                    <h2><?= esc(lang('App.contactCompany')) ?></h2>
-                    <div class="sow-title-underline"></div>
+        <div class="sow-contact-form-grid">
+            <div class="sow-contact-form-card">
+                <div class="sow-contact-form-heading">
+                    <h2><?= esc(lang('App.contactFormTitle')) ?></h2>
+                    <p><?= esc(lang('App.contactFormDesc')) ?></p>
                 </div>
-                <ul class="sow-contact-info-list">
-                    <?php foreach ($contactDetails as $detail): ?>
-                    <li>
-                        <span class="sow-contact-info-icon"><?= sow_icon($detail['icon']) ?></span>
-                        <?php if (! empty($detail['href'])): ?>
-                        <a href="<?= esc($detail['href']) ?>"><?= esc($detail['text']) ?></a>
-                        <?php else: ?>
-                        <span><?= esc($detail['text']) ?></span>
+
+                <?php if (! empty($success)): ?>
+                <div class="sow-contact-alert sow-contact-alert--success" role="status">
+                    <?= esc($success) ?>
+                </div>
+                <?php endif; ?>
+
+                <?php if (! empty($errors['form'])): ?>
+                <div class="sow-contact-alert sow-contact-alert--error" role="alert">
+                    <?= esc($errors['form']) ?>
+                </div>
+                <?php endif; ?>
+
+                <form action="<?= site_url('contact') ?>" method="post" class="sow-contact-form" id="contact-form" accept-charset="utf-8">
+                    <?= csrf_field() ?>
+                    <div class="sow-contact-form-row">
+                        <div class="sow-contact-field">
+                            <label for="contact-name"><?= esc(lang('App.contactFormName')) ?></label>
+                            <input type="text" id="contact-name" name="name" value="<?= esc(old('name')) ?>" required autocomplete="name">
+                            <?php if (! empty($errors['name'])): ?>
+                            <span class="sow-contact-field-error"><?= esc($errors['name']) ?></span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="sow-contact-field">
+                            <label for="contact-phone"><?= esc(lang('App.contactFormPhone')) ?></label>
+                            <input type="tel" id="contact-phone" name="phone" value="<?= esc(old('phone')) ?>" required autocomplete="tel">
+                            <?php if (! empty($errors['phone'])): ?>
+                            <span class="sow-contact-field-error"><?= esc($errors['phone']) ?></span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <div class="sow-contact-form-row">
+                        <div class="sow-contact-field">
+                            <label for="contact-email"><?= esc(lang('App.contactFormEmail')) ?></label>
+                            <input type="email" id="contact-email" name="email" value="<?= esc(old('email')) ?>" required autocomplete="email">
+                            <?php if (! empty($errors['email'])): ?>
+                            <span class="sow-contact-field-error"><?= esc($errors['email']) ?></span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="sow-contact-field">
+                            <label for="contact-company"><?= esc(lang('App.contactFormCompany')) ?></label>
+                            <input type="text" id="contact-company" name="company" value="<?= esc(old('company')) ?>" autocomplete="organization">
+                            <?php if (! empty($errors['company'])): ?>
+                            <span class="sow-contact-field-error"><?= esc($errors['company']) ?></span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <div class="sow-contact-field">
+                        <label for="contact-subject"><?= esc(lang('App.contactFormSubject')) ?></label>
+                        <select id="contact-subject" name="subject" required>
+                            <option value="" disabled <?= old('subject') === null || old('subject') === '' ? 'selected' : '' ?>>Select a subject</option>
+                            <?php foreach ($subjects as $value => $label): ?>
+                            <option value="<?= esc($value) ?>" <?= old('subject') === $value ? 'selected' : '' ?>><?= esc($label) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <?php if (! empty($errors['subject'])): ?>
+                        <span class="sow-contact-field-error"><?= esc($errors['subject']) ?></span>
                         <?php endif; ?>
-                    </li>
-                    <?php endforeach; ?>
-                </ul>
+                    </div>
+
+                    <div class="sow-contact-field">
+                        <label for="contact-message"><?= esc(lang('App.contactFormMessage')) ?></label>
+                        <textarea id="contact-message" name="message" rows="5" required><?= esc(old('message')) ?></textarea>
+                        <?php if (! empty($errors['message'])): ?>
+                        <span class="sow-contact-field-error"><?= esc($errors['message']) ?></span>
+                        <?php endif; ?>
+                    </div>
+
+                    <button type="submit" class="sow-btn-figma-primary sow-contact-form-submit"><?= esc(lang('App.contactFormSubmit')) ?></button>
+                </form>
             </div>
 
-            <div class="sow-page-card sow-contact-action-card">
-                <div class="sow-section-heading sow-section-heading--left">
-                    <h2>Get in Touch</h2>
-                    <div class="sow-title-underline"></div>
+            <aside class="sow-contact-side">
+                <div class="sow-contact-side-card">
+                    <h2><?= esc(lang('App.contactInfoTitle')) ?></h2>
+                    <p class="sow-contact-side-company"><?= esc(lang('App.contactCompany')) ?></p>
+                    <ul class="sow-contact-info-list">
+                        <?php foreach ($contactDetails as $detail): ?>
+                        <li>
+                            <span class="sow-contact-info-icon"><?= sow_icon($detail['icon']) ?></span>
+                            <?php if (! empty($detail['href'])): ?>
+                            <a href="<?= esc($detail['href']) ?>"><?= esc($detail['text']) ?></a>
+                            <?php else: ?>
+                            <span><?= esc($detail['text']) ?></span>
+                            <?php endif; ?>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
                 </div>
-                <p class="sow-contact-action-text">Reach out to us and our team will respond within 24 hours.</p>
-                <div class="sow-contact-action-btns">
-                    <a href="tel:+918094141410" class="sow-btn-primary block text-center px-5 py-3 text-sm">Call Helpline</a>
-                    <a href="mailto:info@scraponwheels.com" class="sow-btn-outline block text-center px-5 py-3 text-sm">Email Us</a>
-                    <a href="<?= site_url('vendors') ?>" class="sow-btn-outline block text-center px-5 py-3 text-sm">Become a Vendor</a>
+
+                <div class="sow-contact-side-card sow-contact-app-card">
+                    <h2><?= esc(lang('App.contactAppTitle')) ?></h2>
+                    <p><?= esc(lang('App.contactAppDesc')) ?></p>
+                    <div class="sow-contact-app-btns">
+                        <a href="<?= esc(sow_app_ios_url()) ?>" class="sow-btn-app-store sow-btn-app-store--ios" target="_blank" rel="noopener noreferrer">
+                            <img src="<?= sow_figma_icon('apple') ?>" alt="" width="32" height="32">
+                            Download for iOS
+                        </a>
+                        <a href="<?= esc(sow_app_android_url()) ?>" class="sow-btn-app-store sow-btn-app-store--android" target="_blank" rel="noopener noreferrer">
+                            <img src="<?= sow_figma_icon('android') ?>" alt="" width="32" height="32">
+                            Download for Android
+                        </a>
+                    </div>
                 </div>
-                <div class="sow-contact-action-visual">
-                    <img src="<?= sow_img('split_3_2.png') ?>" alt="Scrap on Wheels support team" loading="lazy">
-                </div>
-            </div>
+            </aside>
         </div>
     </div>
 </section>
 
 <!-- CTA -->
-<section class="sow-page-section sow-contact-cta">
+<section class="sow-contact-cta">
     <div class="container mx-auto px-4">
         <div class="sow-page-cta-card" style="background-image: url('<?= sow_img('bulk-scrap-banner.png') ?>');">
             <div class="sow-page-cta-content">

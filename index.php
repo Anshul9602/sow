@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Front controller bootstrap for subdirectory deployment.
- * Live URL: https://scraponwheels.com/demo/
+ * Front controller bootstrap for live server (public_html root).
+ * Live URL: https://scraponwheels.com/
  */
 require __DIR__ . '/public/index.php';
